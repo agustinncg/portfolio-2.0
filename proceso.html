@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proceso de trabajo — Agustín</title>
+<style>
+  :root{
+    --bg: transparent;
+    --ink:#0f1115;
+    --muted:#8b93a1;
+    --card:#0f1115cc;
+    --stroke:#2a2f37;
+    --white:#f5f7fa;
+    --gray:#c9cdd3;
+    --accent:#eaecef;
+  }
+  html,body{height:100%; background:var(--bg); margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+  /* texturas sutiles */
+  body::before{
+    content:""; position:fixed; inset:0;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ffffff10 0%, #0000 55%),
+      radial-gradient(900px 500px at 120% 0%, #ffffff08 0%, #0000 60%),
+      repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 2px);
+    pointer-events:none;
+  }
+  body::after{
+    content:""; position:fixed; inset:0;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="1200" height="800" filter="url(%23n)" opacity="0.03"/></svg>');
+    background-size:cover; mix-blend-mode:overlay; pointer-events:none;
+  }
+  .wrap{max-width:1100px; margin:48px auto; padding:24px; box-sizing:border-box;}
+  .card{
+    border:1px solid var(--stroke);
+    background:linear-gradient(180deg,#0f1115dd,#0b0d11cc);
+    backdrop-filter:blur(8px);
+    border-radius:20px; padding:28px;
+    color:var(--white);
+    box-shadow:0 10px 30px #00000055, inset 0 1px 0 #ffffff0f;
+  }
+  .head{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;}
+  .title{font-size:clamp(28px,4vw,40px); line-height:1.05; letter-spacing:-0.02em; margin:0}
+  .subtitle{margin:6px 0 0; color:var(--gray)}
+  .toggle{margin-left:auto; display:flex; gap:8px; background:#0b0d11; padding:6px; border-radius:14px; border:1px solid var(--stroke)}
+  .chip{appearance:none; border:none; padding:10px 14px; border-radius:12px; color:var(--gray); background:transparent; cursor:pointer; font-weight:600}
+  .chip.active{color:#0c0f14; background:var(--accent)}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+  .step{border:1px solid var(--stroke); border-radius:16px; padding:18px; background:#0f1115aa; position:relative; overflow:hidden}
+  .step::after{content:""; position:absolute; inset:0; background:linear-gradient(160deg,#ffffff0a,#0000 40%); pointer-events:none}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--gray); border:1px solid var(--stroke); padding:6px 10px; border-radius:999px; background:#0b0d11}
+  .num{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:#20242c; color:#9aa1ab; font-weight:700; font-size:12px}
+  .h3{margin:10px 0 6px; font-size:18px}
+  .p{margin:0; color:var(--muted); line-height:1.55}
+  .footer{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--stroke); padding-top:18px}
+  .guarantee{color:#dfe3ea; background:#12151a; border:1px dashed #2b3038; border-radius:12px; padding:12px 14px; line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card" role="region" aria-label="Proceso de trabajo">
+      <div class="head">
+        <div>
+          <h1 class="title">Así trabajamos<br/>Brandbook & Diseño Web</h1>
+          <p class="subtitle">Un proceso claro, sin ruido: entendemos tu negocio, investigamos, diseñamos con propósito y entregamos listo para usar.</p>
+        </div>
+        <div class="toggle" role="tablist" aria-label="Seleccionar servicio">
+          <button class="chip active" role="tab" aria-selected="true" data-tab="brand">Brandbook</button>
+          <button class="chip" role="tab" aria-selected="false" data-tab="web">Diseño Web</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="footer">
+        <div class="guarantee">
+          <strong>Garantía Cero Riesgo:</strong>
+          si el resultado es negativo para ti, te devuelvo el dinero y el proyecto no se publica ni se usa como testimonio.
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const data = {
+    brand: [
+      {t:"Descubrimiento", d:"Briefing 1:1 para entender tu negocio, metas, tono y referencias visuales."},
+      {t:"Investigación", d:"Análisis de competencia y audiencia para detectar oportunidades reales."},
+      {t:"Identidad Estratégica", d:"Definimos misión, visión, valores y tono comunicacional."},
+      {t:"Sistema Visual", d:"Logo (si aplica), paleta, tipografías y reglas de uso con ejemplos prácticos."},
+      {t:"Aplicaciones", d:"Papelería, redes, mockups y piezas clave para que la marca ‘viva’ desde el día uno."},
+      {t:"Entrega", d:"Brandbook en PDF + presentación de decisiones y uso."}
+    ],
+    web: [
+      {t:"Objetivo & Público", d:"Briefing 1:1 para definir objetivo (ventas, leads, portafolio) y público."},
+      {t:"Benchmark & Usuarios", d:"Análisis de sitios del rubro, objeciones y recorrido del usuario."},
+      {t:"Arquitectura", d:"Sitemap y flujo de usuario para guiar a la conversión con claridad."},
+      {t:"Wireframes", d:"Bocetos de baja fidelidad validados antes del diseño final."},
+      {t:"Diseño en Figma", d:"Layouts desktop & mobile, sistema visual coherente y prototipo navegable."},
+      {t:"Entrega", d:"Archivo editable en Figma + guía para desarrollo."}
+    ]
+  };
+
+  const gridEl = document.getElementById('grid');
+  const chips = document.querySelectorAll('.chip');
+
+  function render(kind='brand'){
+    gridEl.innerHTML = '';
+    data[kind].forEach((step, i)=>{
+      const div = document.createElement('div');
+      div.className = 'step';
+      div.innerHTML = `
+        <span class="badge"><span class="num">${i+1}</span> Paso</span>
+        <h3 class="h3">${step.t}</h3>
+        <p class="p">${step.d}</p>`;
+      gridEl.appendChild(div);
+    });
+  }
+
+  chips.forEach(ch=>{
+    ch.addEventListener('click', ()=>{
+      chips.forEach(c=>{c.classList.remove('active'); c.setAttribute('aria-selected','false');});
+      ch.classList.add('active'); ch.setAttribute('aria-selected','true');
+      render(ch.dataset.tab);
+    });
+  });
+
+  render('brand');
+</script>
+</body>
+</html>
